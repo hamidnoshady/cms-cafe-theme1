@@ -19,6 +19,7 @@ export function readConfig(env = process.env) {
     revalidateSecret: env.ESHOBE_REVALIDATE_SECRET ?? '',
     receiptSecret: env.ESHOBE_RECEIPT_SECRET || env.PAYLOAD_SECRET || '',
     demo: env.DEMO_MODE === 'true',
+    showcase: env.ESHOBE_SHOWCASE === 'true',
     ttl: Number.isFinite(ttl) ? Math.max(10, Math.min(300, ttl)) * 1000 : 60_000,
     port: Number(env.PORT || 3000),
     host: env.HOST || '0.0.0.0',

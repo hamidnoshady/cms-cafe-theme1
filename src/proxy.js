@@ -102,6 +102,11 @@ export async function proxyApi(req, res, url, config, site) {
     return true;
   }
   const isWrite = ['POST', 'PATCH', 'PUT'].includes(req.method);
+  if (config.showcase && isWrite) {
+    res.writeHead(403, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+    res.end(JSON.stringify({ ok: false, message: 'This is a showcase; ordering and forms are disabled.' }));
+    return true;
+  }
   const body = isWrite ? await readBody(req, 32_768) : undefined;
   const headers = {
     // Visitor writes are Host-scoped, unlike server reads which use the key.

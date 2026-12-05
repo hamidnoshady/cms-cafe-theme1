@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { themeCss, dirFor, formatNumber, formatDate } from '@eshobe/site-runtime';
 import { escapeHtml as e, jsonScript } from './security.js';
 import { imageHtml, mediaUrl } from './media.js';
-import { lexical } from './lexical.js';
+import { lexical, plainText } from './lexical.js';
 import { productViewModel } from './products.js';
 import { documentPath, pathFor, publicOrigin } from './routing.js';
 import { renderBlock } from './blocks.js';

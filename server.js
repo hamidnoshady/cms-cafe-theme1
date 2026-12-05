@@ -36,6 +36,7 @@ export function createApp({ env = process.env, client: injectedClient, fetchImpl
   const config = readConfig(env);
   const client = injectedClient ?? (config.demo ? new DemoClient() : new CmsClient(config, fetchImpl));
   const demo = client.demo === true;
+  const showcase = config.showcase === true;
   const setupError = injectedClient ? '' : configurationError(config);
 
   async function siteContext(pathname, search, req) {
@@ -47,14 +48,14 @@ export function createApp({ env = process.env, client: injectedClient, fetchImpl
     // forged value buys nothing here and is never stored.
     const rawToken = search?.get('tableToken') ?? search?.get('t') ?? null;
     const tableToken = isTableToken(rawToken) ? rawToken : null;
-    return { site, locale, segments, config, client, demo, cafe: false, tableToken, t: strings(locale || site.defaultLocale), settings: settingsFor(site), path: pathname, search, requestOrigin: `http://${req.headers.host || 'localhost'}` };
+    return { site, locale, segments, config, client, demo: demo || showcase, showcase, cafe: false, tableToken, t: strings(locale || site.defaultLocale), settings: settingsFor(site), path: pathname, search, requestOrigin: `http://${req.headers.host || 'localhost'}` };
   }
 
   async function decorate(ctx) {
     const navigation = ctx.settings.showNavigation && ctx.site.status === 'active' ? await client.getNavigation(ctx.site, ctx.locale) : { header: [], footer: [] };
     ctx.navigationHtml = navigationView(ctx, navigation.header);
     ctx.footerHtml = navigation.footer.length ? `<footer class="site-footer"><span>${e(ctx.site.branding?.displayName || ctx.site.name)}</span><nav aria-label="${e(ctx.locale === 'fa' ? 'پیوندهای پایین صفحه' : 'Footer navigation')}">${navigation.footer.map((i) => `<a href="${e(i.url)}"${i.newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>${e(i.label)}</a>`).join('')}</nav></footer>` : '';
-    ctx.demoBanner = demo ? `<aside class="demo-banner" role="note">${e(ctx.t.preview)}</aside>` : '';
+    ctx.demoBanner = demo || showcase ? `<aside class="demo-banner" role="note">${e(showcase ? ctx.t.showcase : ctx.t.preview)}</aside>` : '';
     return ctx;
   }
 
@@ -103,6 +104,7 @@ export function createApp({ env = process.env, client: injectedClient, fetchImpl
     const { locale } = ctx;
     const page_number = Math.max(1, Math.min(10000, Number.parseInt(url.searchParams.get('page') || '1', 10) || 1));
     if (route.kind === 'checkout') {
+      if (showcase) return html(res, 404, renderError(ctx, 404, ctx.t.notFound), req);
       if (!ctx.config.receiptSecret) return html(res, 503, await renderContent(ctx, { heading: ctx.t.receipt, body: `<p class="notice">${e(ctx.t.receiptUnavailable)}</p>`, noindex: true }), req, { cache: 'no-store' });
       const receipt = await renderReceipt(ctx, route.order, url.searchParams);
       if (!receipt) return html(res, 404, renderError(ctx, 404, ctx.t.notFound), req, { cache: 'no-store' });
@@ -177,6 +179,7 @@ export function createApp({ env = process.env, client: injectedClient, fetchImpl
 
   const server = http.createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    if (showcase) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     // Do not set X-Frame-Options: the CMS editor embeds this origin in its preview.
     res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:");
@@ -235,6 +238,7 @@ export function createApp({ env = process.env, client: injectedClient, fetchImpl
     let site;
     try { site = await client.getSite(); } catch { return text(res, 503, 'Unavailable'); }
     const origin = publicOrigin(config, site, `http://${req.headers.host}`);
+    if (config.showcase) return text(res, 200, pathname === '/robots.txt' ? 'User-agent: *\nDisallow: /\n' : '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', pathname === '/robots.txt' ? 'text/plain; charset=utf-8' : 'application/xml');
     if (pathname === '/robots.txt') return text(res, 200, site.status === 'active' ? `User-agent: *\nAllow: /\nDisallow: /checkout/\nDisallow: /search\nSitemap: ${origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
     if (site.status !== 'active') return text(res, 200, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', 'application/xml');
     const urls = [];

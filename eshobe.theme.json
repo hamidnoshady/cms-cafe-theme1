@@ -3,10 +3,22 @@
   "key": "coffee-poster",
   "name": "Coffee Poster",
   "nameFa": "پوستر کافه",
-  "siteTypes": ["store", "business", "portfolio"],
-  "locales": ["fa", "en"],
+  "siteTypes": [
+    "store",
+    "business",
+    "portfolio"
+  ],
+  "locales": [
+    "fa",
+    "en"
+  ],
   "proxiesApi": true,
-  "capabilities": { "commerce": true, "content": true, "forms": true, "search": true },
+  "capabilities": {
+    "commerce": true,
+    "content": true,
+    "forms": true,
+    "search": true
+  },
   "design": {
     "primary": "#6f4328",
     "accent": "#c98c4d",
@@ -44,17 +56,83 @@
     }
   ],
   "settings": {
-    "menuTitle": { "type": "text", "default": "MENU & PRICE LIST", "labelFa": "عنوان منو", "labelEn": "Menu heading", "group": "general" },
-    "tagline": { "type": "text", "default": "BREWED FOR THE BOLD", "labelFa": "شعار کوتاه", "labelEn": "Short tagline", "group": "general" },
-    "brandDescription": { "type": "text", "default": "A perfect cup of coffee, made just for you. Energize your morning and fuel your day with our premium blends.", "labelFa": "توضیح برند", "labelEn": "Brand description", "group": "general" },
-    "slogan": { "type": "text", "default": "BREWED\nFOR COMFORT,\nCRAFTED\nFOR YOU", "labelFa": "شعار چهار خطی؛ هر خط جدا", "labelEn": "Four-line slogan; one line per row", "group": "design" },
-    "menuLimit": { "type": "number", "default": 8, "min": 1, "max": 100, "labelFa": "حداکثر محصول در منو", "labelEn": "Maximum menu products", "group": "design" },
-    "showNavigation": { "type": "boolean", "default": true, "labelFa": "نمایش منوهای سایت", "labelEn": "Show CMS navigation", "group": "design" },
-    "showFavorites": { "type": "boolean", "default": true, "labelFa": "نمایش علاقه‌مندی‌ها", "labelEn": "Show favourites", "group": "design" },
-    "showCategoryTabs": { "type": "boolean", "default": true, "labelFa": "نمایش تب‌های دسته‌بندی منو", "labelEn": "Show menu category tabs", "group": "design" },
-    "showSearch": { "type": "boolean", "default": true, "labelFa": "نمایش جست‌وجوی سریع منو", "labelEn": "Show quick menu search", "group": "design" }
+    "menuTitle": {
+      "type": "text",
+      "default": "MENU & PRICE LIST",
+      "labelFa": "عنوان منو",
+      "labelEn": "Menu heading",
+      "group": "general"
+    },
+    "tagline": {
+      "type": "text",
+      "default": "BREWED FOR THE BOLD",
+      "labelFa": "شعار کوتاه",
+      "labelEn": "Short tagline",
+      "group": "general"
+    },
+    "brandDescription": {
+      "type": "text",
+      "default": "A perfect cup of coffee, made just for you. Energize your morning and fuel your day with our premium blends.",
+      "labelFa": "توضیح برند",
+      "labelEn": "Brand description",
+      "group": "general"
+    },
+    "slogan": {
+      "type": "text",
+      "default": "BREWED\nFOR COMFORT,\nCRAFTED\nFOR YOU",
+      "labelFa": "شعار چهار خطی؛ هر خط جدا",
+      "labelEn": "Four-line slogan; one line per row",
+      "group": "design"
+    },
+    "menuLimit": {
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 100,
+      "labelFa": "حداکثر محصول در منو",
+      "labelEn": "Maximum menu products",
+      "group": "design"
+    },
+    "showNavigation": {
+      "type": "boolean",
+      "default": true,
+      "labelFa": "نمایش منوهای سایت",
+      "labelEn": "Show CMS navigation",
+      "group": "design"
+    },
+    "showFavorites": {
+      "type": "boolean",
+      "default": true,
+      "labelFa": "نمایش علاقه‌مندی‌ها",
+      "labelEn": "Show favourites",
+      "group": "design"
+    },
+    "showCategoryTabs": {
+      "type": "boolean",
+      "default": true,
+      "labelFa": "نمایش تب‌های دسته‌بندی منو",
+      "labelEn": "Show menu category tabs",
+      "group": "design"
+    },
+    "showSearch": {
+      "type": "boolean",
+      "default": true,
+      "labelFa": "نمایش جست‌وجوی سریع منو",
+      "labelEn": "Show quick menu search",
+      "group": "design"
+    }
   },
   "contentSlots": [
-    { "key": "home", "type": "page", "required": true, "labelFa": "صفحه اصلی", "labelEn": "Home page", "help": "Published home page. Its productGrid block supplies the menu; bind by document, not by a translated slug." }
-  ]
+    {
+      "key": "home",
+      "type": "page",
+      "required": true,
+      "labelFa": "صفحه اصلی",
+      "labelEn": "Home page",
+      "help": "Published home page. Its productGrid block supplies the menu; bind by document, not by a translated slug."
+    }
+  ],
+  "showcase": {
+    "dataset": "cafe-menu"
+  }
 }

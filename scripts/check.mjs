@@ -26,7 +26,13 @@ const clientSource = await readFile('src/cms.js', 'utf8');
 assert.ok(clientSource.includes('Authorization: `Bearer ${this.config.apiKey}`'));
 assert.ok(!clientSource.includes('headers: { Host:'));
 const proxySource = await readFile('src/proxy.js', 'utf8');
-assert.ok(!proxySource.includes('config.apiKey'));
+assert.ok(
+  proxySource
+    .split('\n')
+    .filter((line) => line.includes('config.apiKey'))
+    .every((line) => line.includes('config.showcase')),
+  'the CMS key may only ride a showcase-authenticated read',
+);
 // Every file the server serves itself must exist in the image: a file that is
 // missing from the Dockerfile 404s only in production, where the page still
 // renders and only a feature is quietly absent.

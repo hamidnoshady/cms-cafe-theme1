@@ -111,7 +111,8 @@ export async function proxyApi(req, res, url, config, site) {
   const headers = {
     // Visitor writes are Host-scoped, unlike server reads which use the key.
     // Never attach ESHOBE_API_KEY to visitor traffic or forward their cookies.
-    Host: req.headers.host,
+    ...(config.showcase ? {} : { Host: req.headers.host }),
+    ...(config.showcase ? { Authorization: `Bearer ${config.apiKey}` } : {}),
     Accept: req.headers.accept || 'application/json',
     'x-eshobe-theme-proxy': '1',
     // Trust only the platform's sanitised client-IP header, never a visitor-supplied chain.

@@ -15,6 +15,7 @@ export function strings(locale) {
     checkoutTitle: ['سفارش شما', 'Your order'], secure: ['قیمت نهایی و موجودی را فروشگاه هنگام ثبت سفارش بررسی می‌کند.', 'The store verifies the final price and availability when you place your order.'],
     soldOut: ['ناموجود', 'Sold out'], viewProduct: ['مشاهده محصول', 'View product'], external: ['مشاهده در فروشگاه', 'View at store'],
     preview: ['پیش‌نمایش طراحی · داده نمونه · پرداخت غیرفعال', 'Design preview · Sample data · Checkout disabled'],
+    showcase: ['نسخه نمایشی · سفارش و پرداخت غیرفعال', 'Demo version · Ordering and checkout disabled'],
     emptyMenu: ['هنوز محصولی منتشر نشده است.', 'No published products yet.'],
     empty: ['محتوایی پیدا نشد.', 'Nothing here yet.'], notFound: ['این صفحه پیدا نشد.', 'This page could not be found.'],
     backHome: ['بازگشت به صفحه اصلی', 'Back to home'], search: ['جست‌وجو', 'Search'], searchPlaceholder: ['جست‌وجو در نوشته‌ها…', 'Search articles…'],

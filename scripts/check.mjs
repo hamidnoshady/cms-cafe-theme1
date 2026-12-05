@@ -8,6 +8,8 @@ assert.equal(manifest.contractVersion, contractVersion);
 assert.equal(manifest.proxiesApi, true);
 assert.equal(manifest.build.healthCheckPath, '/api/health');
 assert.equal(manifest.build.port, 3000);
+assert.equal(manifest.showcase?.dataset, 'cafe-menu', 'showcase.dataset must be cafe-menu');
+assert.ok(manifest.siteTypes.includes('store'), 'the cafe-menu dataset is store-shaped');
 assert.match(manifest.key, /^[a-z0-9-]+$/);
 for (const color of ['primary', 'accent', 'background', 'foreground']) assert.match(manifest.design[color], /^#[0-9a-f]{6}$/i);
 for (const entry of manifest.env) { assert.match(entry.key, /^[A-Z][A-Z0-9_]{0,63}$/); assert.ok(!entry.key.startsWith('ESHOBE_') || entry.secret); }
